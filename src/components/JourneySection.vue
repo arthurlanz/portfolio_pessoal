@@ -8,10 +8,10 @@ const { summary } = useGithub()
 </script>
 
 <template>
-  <SectionShell id="trajetoria" title="Trajetória">
+  <SectionShell id="trajetoria" title="Trajetória" light :drift="-12">
     <ol class="journey">
-      <li v-for="step in journey" :key="step.year">
-        <p class="journey__year">{{ step.year }}</p>
+      <li v-for="(step, i) in journey" :key="step.year" data-reveal>
+        <p class="journey__year" :data-speed="0.12 + i * 0.06">{{ step.year }}</p>
         <p class="journey__text">{{ step.text }}</p>
       </li>
     </ol>
@@ -24,8 +24,9 @@ const { summary } = useGithub()
 <style scoped>
 .journey li {
   display: grid;
-  gap: 0.25rem var(--space-3);
-  padding-block: 1rem;
+  align-items: center;
+  gap: 0.5rem var(--space-4);
+  padding-block: var(--space-3);
   border-top: 1px solid var(--line);
 }
 
@@ -35,15 +36,19 @@ const { summary } = useGithub()
 }
 
 .journey__year {
-  font-size: var(--step-2);
-  font-weight: 650;
+  font-size: clamp(4rem, 2rem + 9vw, 9rem);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 75;
   font-variant-numeric: tabular-nums;
-  line-height: 1.1;
-  color: var(--accent);
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
 }
 
 .journey__text {
-  max-width: 56ch;
+  max-width: 48ch;
+  font-size: var(--step-1);
+  line-height: 1.45;
 }
 
 .journey__since {
@@ -56,7 +61,7 @@ const { summary } = useGithub()
 
 @media (min-width: 48rem) {
   .journey li {
-    grid-template-columns: 8.5rem minmax(0, 1fr);
+    grid-template-columns: 22rem minmax(0, 1fr);
   }
 }
 </style>

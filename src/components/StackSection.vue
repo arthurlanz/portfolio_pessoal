@@ -7,11 +7,17 @@ const { summary } = useGithub()
 </script>
 
 <template>
-  <SectionShell id="stack" title="Stack" intro="O que uso nos projetos acima.">
+  <SectionShell id="stack" title="Stack" slant="down" :drift="-10" intro="O que uso nos projetos acima.">
     <dl class="stack">
-      <div v-for="group in stack" :key="group.label" class="stack__row">
-        <dt>{{ group.label }}</dt>
-        <dd>{{ group.items.join(', ') }}</dd>
+      <div v-for="(group, i) in stack" :key="group.label" class="stack__row">
+        <dt class="tag">{{ group.label }}</dt>
+        <dd class="stack__strip">
+          <!-- A faixa anda com a rolagem, alternando a direção entre as linhas. -->
+          <span class="stack__track" :data-drift="i % 2 ? 22 : -22">
+            <span>{{ group.items.join(' · ') }}</span>
+            <span aria-hidden="true"> · {{ group.items.join(' · ') }}</span>
+          </span>
+        </dd>
       </div>
     </dl>
 
@@ -30,25 +36,40 @@ const { summary } = useGithub()
 </template>
 
 <style scoped>
+.stack {
+  margin-inline: calc(var(--gutter) * -1);
+}
+
 .stack__row {
   display: grid;
-  gap: 0.2rem var(--space-3);
-  padding-block: 1rem;
+  gap: 0.4rem;
+  padding: 1.1rem var(--gutter);
   border-top: 1px solid var(--line);
+}
+
+.stack__strip {
+  overflow: hidden;
+  margin-inline: calc(var(--gutter) * -1);
+}
+
+.stack__track {
+  display: inline-block;
+  padding-left: var(--gutter);
+  white-space: nowrap;
+  font-size: var(--step-3);
+  font-weight: 750;
+  font-variation-settings: 'wdth' 78;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.stack__row:nth-child(even) .stack__track {
+  color: var(--accent);
 }
 
 .stack__row:first-child {
   padding-top: 0;
   border-top: 0;
-}
-
-.stack dt {
-  font-weight: 650;
-}
-
-.stack dd {
-  max-width: 60ch;
-  color: var(--ink-soft);
 }
 
 .langs {
@@ -103,9 +124,5 @@ const { summary } = useGithub()
   text-align: right;
 }
 
-@media (min-width: 48rem) {
-  .stack__row {
-    grid-template-columns: 11rem minmax(0, 1fr);
-  }
-}
+
 </style>

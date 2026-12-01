@@ -13,6 +13,7 @@ const stats = computed(() => live.data?.projects ?? [])
   <SectionShell
     id="projetos"
     title="Projetos"
+    :drift="-16"
     intro="Sistemas que ajudei a construir, a maioria em equipe. Os commits vêm do GitHub."
   >
     <ProjectRow v-for="project in projects" :key="project.id" :project="project" :stats="stats" />

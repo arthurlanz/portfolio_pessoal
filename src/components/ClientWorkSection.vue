@@ -8,6 +8,9 @@ import { clientWork, studyProjects } from '../data/portfolio'
   <SectionShell
     id="clientes"
     title="Trabalhos para clientes"
+    word="Clientes"
+    light
+    :drift="14"
     intro="Projetos em que fui contratado ou ajudei amigos a terminar o que tinham começado."
   >
     <ProjectRow v-for="project in clientWork" :key="project.id" :project="project" />
