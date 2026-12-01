@@ -77,8 +77,14 @@ async function submit() {
   <SectionShell
     id="contato"
     title="Contato"
+    slant="down"
+    :drift="10"
     intro="Escreva sobre a vaga ou o projeto. A mensagem chega no meu e-mail."
   >
+    <div class="cta" data-reveal>
+      <p class="cta__line">Bora colocar <span class="cta__em">a sua ideia</span> no ar?</p>
+      <a class="button button--lime" :href="`mailto:${profile.email}`">Mandar um e-mail</a>
+    </div>
     <div class="contact">
       <form class="form" novalidate @submit.prevent="submit">
         <div v-for="field in ['name', 'email', 'subject']" :key="field" class="form__field">
@@ -136,6 +142,31 @@ async function submit() {
 </template>
 
 <style scoped>
+.cta {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.cta__line {
+  max-width: 14ch;
+  font-size: var(--step-4);
+  font-weight: 800;
+  line-height: 0.9;
+  font-variation-settings: 'wdth' 75;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.cta__em {
+  background: var(--blue-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: brightness(1.5);
+}
+
 .contact {
   display: grid;
   gap: var(--space-4);

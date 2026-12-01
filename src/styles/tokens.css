@@ -1,25 +1,39 @@
-/* Tokens do portfólio. Tudo que muda entre tema claro e escuro está aqui. */
+/*
+  Tokens do portfólio. O site alterna seções escuras e creme de propósito,
+  então os tokens padrão são do escuro e `.on-light` os troca dentro de uma seção.
+*/
 :root {
-  --paper: #eceff3;
-  --surface: #f7f8fa;
-  --ink: #0f1f33;
-  --ink-soft: #44546a;
-  --line: #cbd3de;
-  --accent: #2845d6;
-  --accent-ink: #ffffff;
-  --accent-wash: #dfe5fb;
-  --focus: #2845d6;
+  --night: #06070c;
+  --navy: #080c24;
+  --cream: #f2eee6;
+  --cream-deep: #e4ded2;
 
-  --heat-0: #dde3ec;
-  --heat-1: #c3cefa;
-  --heat-2: #8fa3f3;
-  --heat-3: #5169e4;
-  --heat-4: #2845d6;
+  --blue: #2b3bff;
+  --blue-soft: #7d8bff;
+  --lime: #d6ff3d;
+  --blue-grad: linear-gradient(180deg, #4a5cff 0%, #1d22d6 55%, #0b0c5c 100%);
 
-  --ok: #17603c;
-  --danger: #a3261d;
+  --paper: var(--night);
+  --surface: #0f1220;
+  --ink: #eef0f7;
+  --ink-soft: #9aa1b8;
+  --line: #232838;
+  --accent: var(--blue-soft);
+  --accent-ink: #06070c;
+  --accent-wash: #161c46;
+  --focus: var(--lime);
+
+  --heat-0: #151a2b;
+  --heat-1: #232f7a;
+  --heat-2: #3443d6;
+  --heat-3: #6b79ff;
+  --heat-4: #b9c1ff;
+
+  --ok: #6fd3a0;
+  --danger: #ff9a92;
 
   --font: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-dot: 'Doto Variable', 'Doto', ui-monospace, monospace;
   --font-code: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
@@ -28,6 +42,7 @@
   --step-2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
   --step-3: clamp(2rem, 1.5rem + 2.2vw, 3rem);
   --step-4: clamp(2.6rem, 1.6rem + 4.6vw, 5.2rem);
+  --step-mega: clamp(4.5rem, 1rem + 17vw, 17rem);
 
   --space-1: 0.5rem;
   --space-2: 1rem;
@@ -39,26 +54,29 @@
   --page: 1180px;
   --radius: 12px;
   --radius-sm: 6px;
+  --slant: clamp(2.5rem, 7vw, 7rem);
+
+  color-scheme: dark;
 }
 
-:root[data-theme='dark'] {
-  --paper: #0b1526;
-  --surface: #111f36;
-  --ink: #e6ecf5;
-  --ink-soft: #9aa9bf;
-  --line: #22324d;
-  --accent: #8fa2ff;
-  --accent-ink: #0b1526;
-  --accent-wash: #1a2a52;
-  --focus: #b4c0ff;
+.on-light {
+  --paper: var(--cream);
+  --surface: #faf8f3;
+  --ink: #0d0f1a;
+  --ink-soft: #545866;
+  --line: #d6cfc1;
+  --accent: var(--blue);
+  --accent-ink: #ffffff;
+  --accent-wash: #dfe2ff;
+  --focus: var(--blue);
 
-  --heat-0: #16233a;
-  --heat-1: #243c7c;
-  --heat-2: #3a56c4;
-  --heat-3: #6b82f2;
-  --heat-4: #b4c0ff;
+  --heat-0: #e3ddd0;
+  --heat-1: #c3c9fb;
+  --heat-2: #8e9bf7;
+  --heat-3: #5163ff;
+  --heat-4: #2b3bff;
 
-  --ok: #6fd3a0;
-  --danger: #ff9a92;
-  color-scheme: dark;
+  --ok: #17603c;
+  --danger: #a3261d;
+  color-scheme: light;
 }

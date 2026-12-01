@@ -1,4 +1,5 @@
 @import '@fontsource-variable/bricolage-grotesque/wdth.css';
+@import '@fontsource-variable/doto/index.css';
 @import './tokens.css';
 
 *,
@@ -8,7 +9,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   -webkit-text-size-adjust: 100%;
 }
@@ -22,6 +22,17 @@ body {
   line-height: 1.65;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Lenis cuida da rolagem suave quando está ativo. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 h1,
@@ -77,9 +88,9 @@ textarea {
 
 .button {
   display: inline-block;
-  padding: 0.7rem 1.25rem;
+  padding: 0.8rem 1.4rem;
   border: 1px solid var(--accent);
-  border-radius: 8px;
+  border-radius: 999px;
   background: none;
   font-weight: 600;
   text-decoration: none;
@@ -93,6 +104,21 @@ textarea {
 
 .button--solid:hover {
   filter: brightness(1.08);
+}
+
+.button--lime {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #06070c;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: var(--step--1);
+  font-weight: 750;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.button--lime:hover {
+  transform: translateY(-2px);
 }
 
 .button--line {
@@ -123,10 +149,10 @@ textarea {
 }
 
 .skip-link {
+  z-index: 300;
   position: absolute;
   left: var(--gutter);
   top: -4rem;
-  z-index: 100;
   padding: 0.6rem 1rem;
   background: var(--accent);
   color: var(--accent-ink);
@@ -137,10 +163,11 @@ textarea {
   top: 0.75rem;
 }
 
+html.intro-lock {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 
   *,
   *::before,
@@ -149,4 +176,69 @@ textarea {
     animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Palavra gigante em azul degradê, usada como título das seções escuras. */
+.mega {
+  display: block;
+  font-size: var(--step-mega);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 75;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: var(--blue-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+/* Rótulo pequeno em caixa alta, estilo etiqueta técnica. */
+.tag {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Corte diagonal entre seções: a seção sobe por cima da anterior. */
+.slant {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--slant) * -1);
+  padding-top: calc(var(--slant) + var(--space-4));
+  clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%);
+}
+
+.slant--rev {
+  clip-path: polygon(0 0, 100% var(--slant), 100% 100%, 0 100%);
+}
+
+.polaroid {
+  padding: 0.45rem 0.45rem 0.6rem;
+  background: #fbfaf7;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.08),
+    0 18px 40px -12px rgb(0 0 0 / 0.55);
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.polaroid figcaption {
+  margin-top: 0.4rem;
+  color: #22252f;
+  font-family: var(--font-code);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
 }

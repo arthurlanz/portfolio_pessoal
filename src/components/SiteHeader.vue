@@ -1,114 +1,91 @@
 <script setup>
-import { Moon, Sun } from 'lucide-vue-next'
-import { useTheme } from '../composables/useTheme'
 import { profile } from '../data/portfolio'
-
-const { theme, toggle } = useTheme()
 
 const links = [
   { href: '#sobre', label: 'Sobre' },
-  { href: '#projetos', label: 'Projetos' },
+  { href: '#projetos', label: 'Projetos', mobile: true },
   { href: '#clientes', label: 'Clientes' },
   { href: '#stack', label: 'Stack' },
-  { href: '#contato', label: 'Contato' },
+  { href: '#trajetoria', label: 'Trajetória' },
+  { href: '#contato', label: 'Contato', mobile: true },
 ]
 </script>
 
 <template>
+  <!-- mix-blend-mode: difference deixa o menu legível tanto no creme quanto no escuro. -->
   <header class="bar">
-    <div class="container bar__inner">
-      <a class="bar__name" href="#topo">{{ profile.name }}</a>
+    <div class="bar__inner">
+      <a class="bar__name" href="#topo">
+        <span class="bar__mark" aria-hidden="true">//</span>
+        <span>{{ profile.name }}</span>
+      </a>
       <nav class="bar__nav" aria-label="Seções">
-        <a v-for="link in links" :key="link.href" :href="link.href">{{ link.label }}</a>
+        <a v-for="link in links" :key="link.href" :href="link.href" :class="{ 'bar__wide': !link.mobile }">{{ link.label }}</a>
       </nav>
-      <button
-        class="bar__theme"
-        type="button"
-        :aria-label="theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'"
-        @click="toggle"
-      >
-        <Sun v-if="theme === 'dark'" :size="18" aria-hidden="true" />
-        <Moon v-else :size="18" aria-hidden="true" />
-      </button>
     </div>
   </header>
 </template>
 
 <style scoped>
 .bar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  color: #fff;
+  mix-blend-mode: difference;
 }
 
 .bar__inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 1.5rem;
-  min-height: 3.75rem;
-  padding-block: 0.4rem;
+  padding: 1rem var(--gutter);
 }
 
 .bar__name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
   margin-right: auto;
-  color: var(--ink);
+  color: inherit;
   font-weight: 650;
-  font-variation-settings: 'wdth' 88;
-  letter-spacing: -0.01em;
+  font-variation-settings: 'wdth' 85;
   text-decoration: none;
+}
+
+.bar__mark {
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.12em;
 }
 
 .bar__nav {
   display: flex;
-  gap: 1.25rem;
-  order: 3;
-  width: 100%;
-  overflow-x: auto;
-  padding-bottom: 0.25rem;
+  gap: 1rem;
+}
+
+/* No celular ficam só os atalhos principais, numa linha só. */
+@media (max-width: 47.99rem) {
+  .bar__wide {
+    display: none;
+  }
 }
 
 .bar__nav a {
-  color: var(--ink-soft);
+  color: inherit;
   font-size: var(--step--1);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .bar__nav a:hover {
-  color: var(--ink);
   text-decoration: underline;
-}
-
-.bar__theme {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.bar__theme:hover {
-  border-color: var(--ink-soft);
 }
 
 @media (min-width: 48rem) {
   .bar__nav {
-    order: 0;
-    width: auto;
-    padding-bottom: 0;
-  }
-
-  .bar__name {
-    margin-right: 0;
-    flex: 1;
+    gap: 1.25rem;
   }
 }
 </style>

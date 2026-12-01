@@ -1,22 +1,18 @@
 <script setup>
 import SectionShell from './SectionShell.vue'
+import GithubPanel from './GithubPanel.vue'
 import { about } from '../data/portfolio'
 </script>
 
 <template>
-  <SectionShell id="sobre" title="Sobre">
+  <SectionShell id="sobre" title="Sobre" slant="down" :drift="12">
     <div class="about">
       <div class="about__text">
-        <p v-for="paragraph in about" :key="paragraph">{{ paragraph }}</p>
+        <p v-for="paragraph in about" :key="paragraph" data-reveal>{{ paragraph }}</p>
       </div>
-      <img
-        class="about__photo"
-        src="/images/arthur.webp"
-        alt="Arthur Lanznaster, de camisa azul e braços cruzados, sorrindo."
-        width="560"
-        height="621"
-        loading="lazy"
-      />
+      <div class="about__panel" data-reveal>
+        <GithubPanel />
+      </div>
     </div>
   </SectionShell>
 </template>
@@ -24,15 +20,15 @@ import { about } from '../data/portfolio'
 <style scoped>
 .about {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 .about__text {
   display: grid;
   gap: var(--space-2);
-  max-width: 60ch;
+  max-width: 46ch;
   font-size: var(--step-1);
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .about__text p:not(:first-child) {
@@ -40,17 +36,9 @@ import { about } from '../data/portfolio'
   font-size: var(--step-0);
 }
 
-.about__photo {
-  width: min(100%, 15rem);
-  height: auto;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-}
-
-@media (min-width: 48rem) {
+@media (min-width: 60rem) {
   .about {
-    grid-template-columns: minmax(0, 1fr) 15rem;
-    gap: var(--space-4);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: start;
   }
 }

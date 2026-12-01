@@ -19,7 +19,7 @@ const myCommits = computed(() => {
 </script>
 
 <template>
-  <article class="row" :class="{ 'row--image': project.image }">
+  <article class="row" :class="{ 'row--image': project.image }" data-reveal>
     <div class="row__meta">
       <p class="row__year">{{ project.year }}</p>
       <p class="row__kind">{{ project.kind }}</p>
@@ -48,17 +48,19 @@ const myCommits = computed(() => {
     </div>
 
     <a v-if="project.image && project.live" class="row__shot" :href="project.live" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-      <img :src="project.image.src" alt="" width="960" loading="lazy" />
+      <img :src="project.image.src" alt="" width="1200" height="675" loading="lazy" data-inner />
     </a>
-    <img v-else-if="project.image" class="row__shot" :src="project.image.src" :alt="project.image.alt" width="960" loading="lazy" />
+    <div v-else-if="project.image" class="row__shot">
+      <img :src="project.image.src" :alt="project.image.alt" width="1200" height="675" loading="lazy" data-inner />
+    </div>
   </article>
 </template>
 
 <style scoped>
 .row {
   display: grid;
-  gap: var(--space-2) var(--space-3);
-  padding-block: var(--space-3);
+  gap: var(--space-3);
+  padding-block: var(--space-4);
   border-top: 1px solid var(--line);
 }
 
@@ -67,42 +69,54 @@ const myCommits = computed(() => {
   border-top: 0;
 }
 
+.row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
 .row__year {
-  font-size: var(--step-1);
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
+  font-family: var(--font-code);
+  font-size: var(--step--1);
+  letter-spacing: 0.12em;
+  color: var(--accent);
 }
 
 .row__kind,
 .row__commits {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--ink-soft);
-  font-size: var(--step--1);
-  line-height: 1.4;
 }
 
 .row__commits {
-  margin-top: 0.5rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
   color: var(--accent);
-  font-weight: 600;
 }
 
 .row__name {
-  font-size: var(--step-2);
-  font-weight: 650;
-  line-height: 1.1;
+  margin-top: 0.6rem;
+  font-size: var(--step-4);
+  font-weight: 800;
+  line-height: 0.9;
   letter-spacing: -0.02em;
-  font-variation-settings: 'wdth' 92;
+  font-variation-settings: 'wdth' 75;
+  text-transform: uppercase;
 }
 
 .row__summary {
-  margin-top: 0.6rem;
-  max-width: 62ch;
+  margin-top: 0.9rem;
+  max-width: 54ch;
 }
 
 .row__role {
   margin-top: 0.75rem;
-  max-width: 62ch;
+  max-width: 54ch;
   color: var(--ink-soft);
 }
 
@@ -113,7 +127,7 @@ const myCommits = computed(() => {
 
 .row__list {
   margin-top: 0.6rem;
-  max-width: 62ch;
+  max-width: 54ch;
   padding-left: 1.1rem;
   list-style: disc;
   color: var(--ink-soft);
@@ -131,27 +145,29 @@ const myCommits = computed(() => {
 .row__stack {
   margin-top: 0.9rem;
   color: var(--ink-soft);
-  font-size: var(--step--1);
+  font-family: var(--font-code);
+  font-size: 0.78rem;
 }
 
 .row__links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
-  margin-top: 0.9rem;
+  margin-top: 1rem;
   font-weight: 600;
 }
 
+/* Moldura com a imagem andando por dentro (parallax interno). */
 .row__shot {
+  position: relative;
   display: block;
   width: 100%;
-  align-self: start;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  overflow: hidden;
+  background: var(--surface);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .row__shot img {
@@ -161,17 +177,34 @@ const myCommits = computed(() => {
   object-position: top;
 }
 
-@media (min-width: 48rem) {
-  .row {
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-  }
+a.row__shot:hover {
+  transform: scale(0.985) rotate(-0.6deg);
+}
 
+@media (min-width: 60rem) {
   .row--image {
-    grid-template-columns: 8.5rem minmax(0, 1fr) 14rem;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-areas: 'shot meta' 'shot main';
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-4);
+    align-items: start;
   }
 
-  .row__meta {
-    padding-top: 0.35rem;
+  .row--image .row__shot {
+    grid-area: shot;
+  }
+
+  .row--image .row__meta {
+    grid-area: meta;
+  }
+
+  .row--image .row__main {
+    grid-area: main;
+  }
+
+  .row--image:nth-child(even) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas: 'meta shot' 'main shot';
   }
 }
 </style>
