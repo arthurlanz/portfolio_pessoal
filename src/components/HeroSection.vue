@@ -10,16 +10,22 @@ import { profile } from '../data/portfolio'
       <span class="hero__word hero__word--2" data-drift="10">Lanznaster</span>
     </div>
 
-    <!-- Camada 2: a foto. O fundo branco dela some no creme com multiply. -->
+    <!--
+      Camada 2: a foto. No desktop vai a versão recortada (fundo transparente),
+      que tapa o nome atrás dela. No celular, o fundo branco some no creme com multiply.
+    -->
     <div class="hero__photo-wrap" data-speed="-0.12">
-      <img
-        class="hero__photo"
-        src="/images/arthur.webp"
-        alt="Arthur Lanznaster, de camiseta bordô, olhando para a câmera."
-        width="854"
-        height="1067"
-        fetchpriority="high"
-      />
+      <picture>
+        <source media="(min-width: 48rem)" srcset="/images/arthur-recorte.webp" />
+        <img
+          class="hero__photo"
+          src="/images/arthur.webp"
+          alt="Arthur Lanznaster, de camiseta bordô, olhando para a câmera."
+          width="854"
+          height="1067"
+          fetchpriority="high"
+        />
+      </picture>
     </div>
 
     <!-- Camada 3 (mais rápida): prints de projetos flutuando na frente. -->
@@ -201,6 +207,15 @@ import { profile } from '../data/portfolio'
 }
 
 @media (min-width: 48rem) {
+  /* Com o recorte não há fundo para fundir: a foto fica opaca e tapa as letras. */
+  .hero__photo-wrap {
+    mix-blend-mode: normal;
+  }
+
+  .hero__photo {
+    mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
+  }
+
   .hero__content {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: end;
